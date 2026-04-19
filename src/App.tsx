@@ -16,6 +16,7 @@ const TEAM: TeamMember[] = [
     img: `${import.meta.env.BASE_URL}Karandeep.png`,
     linkedin: 'https://www.linkedin.com/in/karandeep-sandhu/',
     github: 'https://github.com/MarvelousChester',
+    portfolio: 'https://karandeeps.dev/',
   },
   {
     name: 'Jasmine Kaur',
