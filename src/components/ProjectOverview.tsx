@@ -1,5 +1,6 @@
-import { motion } from 'motion/react';
-import { Layers, Server, Database, Cloud, Cpu, LucideIcon } from 'lucide-react';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { Layers, Server, Database, Cloud, Cpu, LucideIcon, ChevronDown, ChevronUp } from 'lucide-react';
 
 interface TechIconProps {
   skill?: string;
@@ -78,6 +79,8 @@ const TechIcon = ({ skill, icon: Icon, size = 32 }: TechIconProps) => {
 };
 
 export const ProjectOverview = () => {
+  const [isExpanded, setIsExpanded] = useState(false);
+
   const techStack = [
     { 
       label: 'Frontend', 
@@ -117,7 +120,18 @@ export const ProjectOverview = () => {
       <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-accent-blue/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/4 pointer-events-none" />
       
       <div className="grid lg:grid-cols-2 gap-12 items-center relative z-10">
-        <div className="space-y-8">
+        <div className="relative group lg:order-2">
+          <div className="absolute -inset-1 bg-gradient-to-r from-accent-blue to-accent-purple rounded-[32px] blur opacity-20 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
+          <div className="relative glass-card overflow-hidden rounded-[24px] border border-white/10">
+            <img 
+              src={`${import.meta.env.BASE_URL}ProjectOverview.png`} 
+              alt="Augi Project Overview" 
+              className="w-full h-auto object-cover transform transition duration-700 group-hover:scale-[1.02]"
+            />
+          </div>
+        </div>
+
+        <div className="space-y-8 lg:order-1">
           <div>
             <h2 className="text-4xl md:text-5xl font-light text-white mb-6 tracking-tight">
               Overview of <span className="font-medium text-accent-blue">Project Augi</span>
@@ -132,32 +146,46 @@ export const ProjectOverview = () => {
             </div>
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-4">
-            {techStack.map((tech) => (
-              <div key={tech.label} className="bg-white/5 border border-white/10 rounded-2xl p-4 flex flex-col gap-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-white/40 text-[11px] uppercase tracking-wider font-medium">{tech.label}</span>
-                  <div className="flex gap-1.5">
-                    {tech.icons.map((iconData, idx) => (
-                      <TechIcon key={idx} {...iconData} size={24} />
-                    ))}
-                  </div>
-                </div>
-                <span className="text-white font-medium text-[15px]">{tech.value}</span>
-              </div>
-            ))}
+          <div className="lg:hidden pt-2">
+            <button 
+              onClick={() => setIsExpanded(!isExpanded)}
+              className="flex items-center gap-2 text-accent-blue font-medium text-[14px] uppercase tracking-[1px] group transition-all"
+            >
+              {isExpanded ? (
+                <>Hide Technical Architecture <ChevronUp size={18} className="group-hover:-translate-y-1 transition-transform" /></>
+              ) : (
+                <>View Technical Architecture & AI Models <ChevronDown size={18} className="group-hover:translate-y-1 transition-transform" /></>
+              )}
+            </button>
           </div>
-        </div>
 
-        <div className="relative group">
-          <div className="absolute -inset-1 bg-gradient-to-r from-accent-blue to-accent-purple rounded-[32px] blur opacity-20 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
-          <div className="relative glass-card overflow-hidden rounded-[24px] border border-white/10">
-            <img 
-              src={`${import.meta.env.BASE_URL}ProjectOverview.png`} 
-              alt="Augi Project Overview" 
-              className="w-full h-auto object-cover transform transition duration-700 group-hover:scale-[1.02]"
-            />
-          </div>
+          <AnimatePresence>
+            {(isExpanded || (typeof window !== 'undefined' && window.innerWidth >= 1024)) && (
+              <motion.div 
+                initial={typeof window !== 'undefined' && window.innerWidth < 1024 ? { height: 0, opacity: 0 } : false}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.4, ease: "easeInOut" }}
+                className="overflow-hidden lg:!h-auto lg:!opacity-100"
+              >
+                <div className="grid sm:grid-cols-2 gap-4 pt-4 lg:pt-0">
+                  {techStack.map((tech) => (
+                    <div key={tech.label} className="bg-white/5 border border-white/10 rounded-2xl p-4 flex flex-col gap-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-white/40 text-[11px] uppercase tracking-wider font-medium">{tech.label}</span>
+                        <div className="flex gap-1.5">
+                          {tech.icons.map((iconData, idx) => (
+                            <TechIcon key={idx} {...iconData} size={24} />
+                          ))}
+                        </div>
+                      </div>
+                      <span className="text-white font-medium text-[15px]">{tech.value}</span>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </motion.section>
