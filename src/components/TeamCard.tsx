@@ -4,7 +4,6 @@ import { Globe } from 'lucide-react';
 export interface TeamMember {
   name: string;
   role: string;
-  desc: string;
   img: string;
   github: string;
   linkedin: string;
@@ -40,10 +39,6 @@ export function TeamCard({ member, index, onShowProjects }: TeamCardProps) {
             <p className="text-white/60 text-[11px] mb-2 uppercase tracking-[1px]">{member.role}</p>
             <h3 className="text-2xl font-medium text-white tracking-tight">{member.name}</h3>
           </div>
-          
-          <p className="text-white/60 text-[14px] leading-relaxed">
-            {member.desc}
-          </p>
           
           <div className="flex items-center flex-wrap gap-3 pt-2 text-white/60">
             <a href={member.github} target="_blank" rel="noopener noreferrer" title="GitHub" className="hover:opacity-100 opacity-80 transition-all transform hover:-translate-y-1 flex-shrink-0">
