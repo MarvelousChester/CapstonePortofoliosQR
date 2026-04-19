@@ -7,12 +7,12 @@ import { Header } from './components/Header';
 import { Background } from './components/Background';
 import { Hero } from './components/Hero';
 import { InnovationLab } from './components/InnovationLab';
+import { ProjectOverview } from './components/ProjectOverview';
 
 const TEAM: TeamMember[] = [
   {
     name: 'Karandeep Sandhu',
     role: 'Software Engineer',
-    desc: 'Pioneering spatial computing interfaces and distributed systems for the next generation of creative tools.',
     img: `${import.meta.env.BASE_URL}Karandeep.png`,
     linkedin: 'https://www.linkedin.com/in/karandeep-sandhu/',
     github: 'https://github.com/MarvelousChester',
@@ -20,7 +20,6 @@ const TEAM: TeamMember[] = [
   {
     name: 'Jasmine Kaur',
     role: 'Software Engineer',
-    desc: 'Crafting immersive brand narratives through motion design and cinematic digital experiences.',
     img: `${import.meta.env.BASE_URL}Jasmine.png`,
     linkedin: 'https://www.linkedin.com/in/jasminekaur1707/',
     github: 'https://github.com/imjas-mine',
@@ -28,17 +27,15 @@ const TEAM: TeamMember[] = [
   },
   {
     name: 'Andrei Haboc',
-
     role: 'Software Engineer',
-    desc: 'Expert in scalable cloud infrastructures and high-performance real-time data visualization.',
     img: 'https://github.com/andreipogi2727.png',
     linkedin: 'https://www.linkedin.com/in/andrei-haboc-7b8583291/',
     github: 'https://github.com/andreipogi2727',
+    portfolio: 'https://andreipogi2727.github.io/',
   },
   {
     name: 'Salman Nouman',
     role: 'Software Engineer',
-    desc: 'Bridging human behavior and machine intelligence through elegant, intuitive interface design.',
     img: 'https://github.com/SalmanNouman.png',
     linkedin: 'https://www.linkedin.com/in/salmannouman/',
     github: 'https://github.com/SalmanNouman',
@@ -48,7 +45,7 @@ const TEAM: TeamMember[] = [
 const PROJECTS: ProjectInfo[] = [
   {
     title: 'Bias-Meter-Prototype',
-    skills: ['typescript', 'js', 'nodejs', 'github', 'py', 'fastapi'],
+    skills: ['typescript', 'js', 'nodejs', 'github', 'py', 'fastapi', 'gemini'],
     desc: 'A browser extension and backend service designed to analyze YouTube video transcripts in real-time for potential bias, providing users with political and historical context.',
     img: 'https://github.com/MarvelousChester/Bias-Meter-Prototype/raw/main/imgs/RightBiasDetection.png',
     github: 'https://github.com/MarvelousChester/Bias-Meter-Prototype',
@@ -172,6 +169,8 @@ export default function App() {
                 />
               ))}
             </div>
+
+            <ProjectOverview />
           </motion.main>
         )}
 
