@@ -76,19 +76,19 @@ const JASMINE_PROJECTS: ProjectInfo[] = [
     title: 'GitHub Analyzer',
     skills: ['python', 'fastapi', 'react', 'graphql', 'redis', 'threejs'],
     desc: 'A full-stack developer analytics platform featuring AI-driven contribution analysis and 3D commit history visualization.',
-    img: 'https://images.unsplash.com/photo-1614850523296-d8c1af93d400?auto=format&fit=crop&q=80&w=800',
+    img: 'https://jasminepersonalportfolio.vercel.app/assets/gitanalyzer-BomqRp9m.png',
   },
   {
     title: 'Veterinary Website',
     skills: ['react', 'tailwind', 'spring', 'postgres', 'aws'],
     desc: 'Clinic management system with JWT authentication, S3 storage, and automated notifications.',
-    img: 'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&q=80&w=800',
+    img: 'https://jasminepersonalportfolio.vercel.app/assets/vetBlog-BM1C5KXf.png',
   },
   {
     title: 'E-Commerce Platform',
     skills: ['java', 'spring', 'react', 'hibernate', 'mysql'],
     desc: 'Full-stack application with RESTful APIs, custom search features, and secure user verification.',
-    img: 'https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&q=80&w=800',
+    img: 'https://jasminepersonalportfolio.vercel.app/assets/e-com_project-CjawSHQO.png',
   }
 ];
 
