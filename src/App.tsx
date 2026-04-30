@@ -40,6 +40,7 @@ const TEAM: TeamMember[] = [
     img: 'https://github.com/SalmanNouman.png',
     linkedin: 'https://www.linkedin.com/in/salmannouman/',
     github: 'https://github.com/SalmanNouman',
+    portfolio: 'https://salmannouman.github.io/Portfolio/',
   }
 ];
 
